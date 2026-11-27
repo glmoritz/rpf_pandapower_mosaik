@@ -1,0 +1,33 @@
+Bootstrap: localimage
+From: duilio-base.sif
+
+# FROZEN image: base + a snapshot of the application code.
+# Because it bootstraps from the already-compiled base, this builds in SECONDS,
+# not minutes -- rebuild it freely after code changes. This is the artifact you
+# ship to the cluster and the one that belongs with the paper.
+#
+# For day-to-day debugging do NOT rebuild at all: bind the source over
+# /opt/duilio instead (bin/duilio-dev.sh).
+
+%files
+    pandapower_tests /opt/duilio-src
+
+%post
+    set -eux
+    # /opt/duilio already exists in the base, so `%files ... /opt/duilio` would
+    # nest the tree inside it. Stage and copy the contents explicitly.
+    mkdir -p /opt/duilio
+    cp -a /opt/duilio-src/. /opt/duilio/
+    rm -rf /opt/duilio-src
+    # NEVER ship a .env: it would bake a plaintext DB password into a shareable
+    # artifact and let a forgotten --env-file fall back to production silently.
+    rm -f /opt/duilio/.env
+    rm -rf /opt/duilio/.venv /opt/duilio/.git
+
+%labels
+    Project duilio-pandapower
+    Source  https://github.com/glmoritz/rpf_pandapower_mosaik
+
+%help
+    apptainer exec --env-file ~/duilio/duilio.env ~/duilio/duilio.sif \
+        python -m simulation_worker.SimulationWorker --workers 16

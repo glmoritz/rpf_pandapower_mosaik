@@ -1,0 +1,26 @@
+{
+  "upload_type": "software",
+  "title": "Per-phase QSTS co-simulation platform for reverse power flow with behind-the-meter storage",
+  "creators": [
+    {"name": "Mocelin, Duilio Cesar", "orcid": "0000-0001-5356-4617", "affiliation": "Universidade Tecnologica Federal do Parana (UTFPR), Curitiba, Brazil"},
+    {"name": "Peron, Guilherme de Santi", "orcid": "0000-0001-5794-0237", "affiliation": "Universidade Tecnologica Federal do Parana (UTFPR), Curitiba, Brazil"},
+    {"name": "Rayel, Ohara Kerusauskas", "orcid": "0000-0002-9543-9811", "affiliation": "Universidade Tecnologica Federal do Parana (UTFPR), Curitiba, Brazil"},
+    {"name": "Chemin Netto, Ulisses", "orcid": "0000-0002-9274-188X", "affiliation": "Universidade Tecnologica Federal do Parana (UTFPR), Curitiba, Brazil"},
+    {"name": "Moritz, Guilherme Luiz", "orcid": "0000-0003-3628-2321", "affiliation": "Universidade Tecnologica Federal do Parana (UTFPR), Curitiba, Brazil"}
+  ],
+  "description": "<p>Co-simulation code behind the paper <em>Impact of Distributed Photovoltaic Generation on Reverse Power Flow in Radial Networks</em>. A Mosaik 3 orchestrator couples five domain models: a procedural radial LV network generator, a three-state Markov-chain cloud model over a clear-sky irradiance baseline, a ComStock/ResStock building-load reader, a per-phase household prosumer with parallel grid-tied inverters and priority-charging batteries under per-phase breaker limits, and pandapower's unbalanced three-phase load flow.</p><p>The release contains the simulator, the scenario generator (every PV level, storage capacity, random seed, inverter control law and inverter phase mix used in the paper), the Apptainer definitions with a fully pinned dependency set, the Slurm job scripts, and the analysis scripts that regenerate every number, table and figure of the paper from the companion dataset. Every random quantity derives from the scenario seed; two independent executions of the same scenario produce bit-identical time series, and each job records a SHA-256 manifest of the code it executed.</p><p>The simulation results themselves are deposited separately as a dataset record (see Related identifiers).</p>",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "reverse power flow", "battery energy storage", "distributed photovoltaic generation",
+    "low-voltage distribution network", "phase imbalance", "quasi-static time series",
+    "co-simulation", "Mosaik", "pandapower", "unbalanced three-phase load flow",
+    "ComStock", "ResStock", "reproducible research"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.23733508", "relation": "isSupplementTo", "resource_type": "dataset", "scheme": "doi"}
+  ],
+  "notes": "Submitted to Sustainable Energy, Grids and Networks (manuscript SEGAN-D-26-04000). The bundled local-mosaik-pandapower-2/ directory is a modified copy of mosaik-pandapower-2 (MIT, Copyright (c) 2023 Eike Schulte); its licence is retained in that directory."
+}

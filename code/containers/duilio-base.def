@@ -1,0 +1,38 @@
+Bootstrap: docker
+From: python:3.13-bookworm
+
+# BASE image: the expensive half. Compiles numba/scipy/geopandas wheels and the
+# openblas/gfortran toolchain they need -- about 10 minutes.
+#
+# It contains NO application code, so it only ever needs rebuilding when
+# requirements.txt changes. Both the fast dev loop (source bind-mounted over
+# /opt/duilio) and the frozen duilio.sif (built FROM this image) reuse it.
+
+%files
+    # NOT /tmp: Apptainer bind-mounts the host's /tmp (and $HOME) over the
+    # container's during %post, which hides anything %files staged there.
+    pandapower_tests/requirements.txt /opt/requirements.txt
+
+%post
+    set -eux
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential git gfortran cmake libopenblas-dev
+    python -m pip install --no-cache-dir -r /opt/requirements.txt
+    rm -f /opt/requirements.txt
+    # Empty mountpoint: the dev loop binds the source tree here, and the frozen
+    # image copies it here. Must exist so --bind has somewhere to land.
+    mkdir -p /opt/duilio
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+
+%environment
+    export PYTHONUNBUFFERED=1
+    export PYTHONDONTWRITEBYTECODE=1
+    # Removes the need for --pwd: `python -m` only adds the *cwd* to sys.path,
+    # and sbatch starts in $HOME. Set here so it holds for both the dev bind
+    # and the frozen image.
+    export PYTHONPATH=/opt/duilio
+
+%labels
+    Project duilio-pandapower-base

@@ -1,0 +1,74 @@
+[project]
+name = "mosaik-pandapower-2"
+description = "An adapter to connect mosaik to pandapower"
+authors = [{ name = "Eike Schulte", email = "eike.schulte@offis.de" }]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mosaik-api-v3 >=3.0.4, <4",
+    "loguru >=0.6",
+    "pandapower >=2.14, <3",
+    "scipy >= 1.15",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+simbench = ["simbench ~= 1.4.0"]
+numba = ["numba >= 0.61.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mosaik_components"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["src/mosaik_components"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    "error:^(?!invalid escape sequence).+",
+    "ignore::FutureWarning:simbench",
+    "ignore::SyntaxWarning",
+    "ignore::DeprecationWarning:docopt",
+]
+
+[tool.coverage.run]
+omit = ["tests/**"]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py39"
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+ignore = ["TRY", "EM"] # maybe reconsider
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["INP001"]
+"tests/**/*" = ["S101", "T201"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+reportUnknownArgumentType = false
+reportUnknownLambdaType = false
+reportUnknownMemberType = false
+reportUnknownParameterType = false
+reportUnknownVariableType = false
+
+[tool.hatch.version]
+source = "vcs"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mosaik>=3.5.0",
+    "pytest>=8.3.5",
+    "pytest-cov>=6.1.0",
+    "mosaik-pandapower-2[simbench,numba]",
+]

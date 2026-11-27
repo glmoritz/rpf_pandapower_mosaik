@@ -1,0 +1,42 @@
+Bootstrap: localimage
+From: duilio-base.sif
+
+# Analysis image: the base (pandas/numpy/scipy/sqlalchemy/psycopg2/matplotlib,
+# already compiled) plus what the paper's analysis needs and the simulation does
+# not. Bootstrapping from the base means this builds in ~1 min, not 10.
+#
+# Includes jupyter/nbconvert so the reviewers' notebook can be executed headlessly on the cluster.
+#
+# Why a separate image instead of adding these to requirements.txt: the base is
+# what every simulation job runs, and a campaign's manifest should not change
+# because an analysis library was added. Simulation and analysis move at
+# different speeds.
+#
+#   bin/build-analysis.sh                 # build here
+#   rsync -a duilio-analysis.sif <cluster>:~/duilio/
+#   apptainer exec --env-file ~/duilio/duilio.env --bind ~/duilio/code:/opt/duilio \
+#       ~/duilio/duilio-analysis.sif python /opt/duilio/analysis_rev1/extract.py ...
+
+%post
+    set -eux
+    # setuptools first: the base is python:3.13-bookworm, where pkg_resources is
+    # gone and some sdists still expect it. Pinned versions are the first ones
+    # that ship cp313 wheels -- without them pip tries to compile pyarrow.
+    pip install --no-cache-dir --upgrade pip setuptools wheel
+    pip install --no-cache-dir \
+        pyarrow==18.1.0 \
+        statsmodels==0.14.4 \
+        tabulate==0.9.0 \
+        jupyter==1.1.1 \
+        nbconvert==7.16.4 \
+        mistune==3.0.2   # nbconvert 7.16 breaks on mistune >= 3.1 (parse_axt_heading)
+    python -c "import pyarrow, statsmodels, pandas, scipy, sqlalchemy, psycopg2, nbconvert; print('analysis deps ok')"
+
+%labels
+    Project duilio-pandapower-analysis
+    Purpose Paper analysis (parquet IO, mixed-effects models) on top of duilio-base
+
+%help
+    Same environment as duilio-base plus pyarrow (parquet), statsmodels (mixed
+    models) and tabulate. Use it for analysis_rev1/extract.py and stats.py; run
+    simulations with duilio.sif / duilio-base.sif so their manifests stay stable.
