@@ -12,7 +12,7 @@
   "license": "MIT",
   "access_right": "open",
   "language": "eng",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "keywords": [
     "reverse power flow", "battery energy storage", "distributed photovoltaic generation",
     "low-voltage distribution network", "phase imbalance", "quasi-static time series",

@@ -8,7 +8,7 @@ abstract: >-
   and pandapower's unbalanced three-phase load flow.
 type: software
 license: MIT
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-02"
 authors:
   - family-names: Mocelin
