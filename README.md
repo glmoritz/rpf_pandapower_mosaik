@@ -4,7 +4,7 @@ Code and data behind the paper
 
 > D. C. Mocelin, G. de S. Peron, O. K. Rayel, U. Chemin Netto, G. L. Moritz,
 > *Impact of Distributed Photovoltaic Generation on Reverse Power Flow in Radial Networks*,
-> Sustainable Energy, Grids and Networks (submitted).
+> submitted for publication.
 
 The deposit is split in two records with their own DOIs, cross-referenced:
 
@@ -94,10 +94,11 @@ apptainer exec --env-file run.env duilio-base.sif \
 `code/containers/run.env.example` is a template. `code/containers/rev3-array.sbatch`
 is the Slurm script that ran the published campaigns (one simulation per job), and
 `code/containers/manifests/code_rev3.sha256` is the SHA-256 manifest of the code
-tree it executed. The released files match that manifest except where the database
+tree it executed. The released simulator matches that manifest except where the database
 password used to have a hard-coded fallback (`simulation_worker/RegenerateAssets.py`,
 `create_tables.py`, `duilio_3ph_evaluate.py`); there the release reads it from the
-environment only. The manifest also lists development scripts of that tree that are
+environment only. The analysis scripts (`analysis_rev1/`) read only the results and
+were revised after the runs, so they differ from the manifest. The manifest also lists development scripts of that tree that are
 not part of the release.
 
 Alternatively, the configuration of every deposited scenario can be written back

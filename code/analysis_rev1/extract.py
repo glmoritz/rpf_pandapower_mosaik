@@ -1,4 +1,4 @@
-"""Extract per-simulation RPF metrics for the SEGAN revision campaigns.
+"""Extract per-simulation RPF metrics for the paper's simulation campaigns.
 
 For every converged simulation whose name starts with one of the given
 campaign prefixes, pulls the transformer per-phase LV power and the household

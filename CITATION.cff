@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or dataset, please cite the paper and the deposit."
+message: "If you use this software, please cite it as below."
 title: "Per-phase QSTS co-simulation platform for reverse power flow with behind-the-meter storage"
 abstract: >-
   Mosaik 3 co-simulation of radial low-voltage networks with per-phase household
@@ -39,24 +39,3 @@ keywords:
   - co-simulation
   - pandapower
   - Mosaik
-preferred-citation:
-  type: article
-  title: "Impact of Distributed Photovoltaic Generation on Reverse Power Flow in Radial Networks"
-  journal: "Sustainable Energy, Grids and Networks"
-  year: 2026
-  authors:
-    - family-names: Mocelin
-      given-names: Duilio Cesar
-      orcid: "https://orcid.org/0000-0001-5356-4617"
-    - family-names: Peron
-      given-names: Guilherme de Santi
-      orcid: "https://orcid.org/0000-0001-5794-0237"
-    - family-names: Rayel
-      given-names: Ohara Kerusauskas
-      orcid: "https://orcid.org/0000-0002-9543-9811"
-    - family-names: Chemin Netto
-      given-names: Ulisses
-      orcid: "https://orcid.org/0000-0002-9274-188X"
-    - family-names: Moritz
-      given-names: Guilherme Luiz
-      orcid: "https://orcid.org/0000-0003-3628-2321"

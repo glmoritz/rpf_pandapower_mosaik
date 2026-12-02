@@ -22,5 +22,5 @@
   "related_identifiers": [
     {"identifier": "10.5281/zenodo.23733508", "relation": "isSupplementTo", "resource_type": "dataset", "scheme": "doi"}
   ],
-  "notes": "Submitted to Sustainable Energy, Grids and Networks (manuscript SEGAN-D-26-04000). The bundled local-mosaik-pandapower-2/ directory is a modified copy of mosaik-pandapower-2 (MIT, Copyright (c) 2023 Eike Schulte); its licence is retained in that directory."
+  "notes": "The bundled local-mosaik-pandapower-2/ directory is a modified copy of mosaik-pandapower-2 (MIT, Copyright (c) 2023 Eike Schulte); its licence is retained in that directory."
 }

@@ -1,4 +1,4 @@
-"""Paired statistics for the SEGAN revision campaigns (reads extract.py output).
+"""Paired statistics for the paper's simulation campaigns (reads extract.py output).
 
 Unit of replication = seed (one network + one load/PV/phase draw). Every metric
 is first averaged over the transformer-phase pairs of a simulation, so each
