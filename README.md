@@ -10,7 +10,7 @@ The deposit is split in two records with their own DOIs, cross-referenced:
 
 | record | DOI | licence | contents |
 |---|---|---|---|
-| software | this repository; DOI on its Zenodo record | MIT | the co-simulation platform, the scenario generator, the container definition, the job scripts and the analysis scripts |
+| software | `10.5281/zenodo.24758579` | MIT | the co-simulation platform, the scenario generator, the container definition, the job scripts and the analysis scripts |
 | dataset | `10.5281/zenodo.23733508` | CC BY 4.0 | every network, every scenario configuration, the raw per-phase transformer power and the derived metrics, in Parquet |
 
 Both DOIs are *concept* DOIs: they always resolve to the latest version. Each
